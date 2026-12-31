@@ -5,10 +5,24 @@
  * Zwraca 1 - macierz osobliwa - dzielenie przez 0
  */
 int eliminate(Matrix *mat, Matrix *b){
-    /**
-  	 * Tutaj należy umieścić właściwą implemntację.
-		 */
+	int i, j, k;
+	int n = mat->r;
+	double m;
 
-		return 0;
+	if (mat->c != n || b->r != n || b->c != 1)
+		return 1;
+
+	for (k = 0; k < n; k++) {
+		if (mat->data[k][k] == 0.0)
+			return 1;
+
+		for (i = k + 1; i < n; i++) {
+			m = mat->data[i][k] / mat->data[k][k];
+			for (j = k; j < n; j++)
+				mat->data[i][j] -= m * mat->data[k][j];
+			b->data[i][0] -= m * b->data[k][0];
+		}
+	}
+
+	return 0;
 }
-
